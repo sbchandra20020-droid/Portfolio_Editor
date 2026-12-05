@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lib/editor.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="chip" aria-hidden="true"></span><b>Portfolio Editor</b></div>
+  <span class="save-state" id="save-state"><i></i><span>Saved in this browser</span></span>
+  <span class="spacer"></span>
+  <button class="btn sq" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>↶</button>
+  <button class="btn sq" id="redo" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>↷</button>
+  <button class="btn" id="import" title="Continue from an exported portfolio-data.json or content.js">Import</button>
+  <input type="file" id="import-file" accept=".json,.js,application/json,text/javascript" hidden>
+  <button class="btn ghost danger" id="reset" title="Start again from the original portfolio">Reset</button>
+  <button class="btn" id="export-folder" hidden title="Write the updated site straight into a folder on your computer">Save to folder</button>
+  <button class="btn gold" id="export-zip" title="Download the complete updated website as a ZIP">Export portfolio</button>
+</header>
+
+<div class="app">
+  <aside class="side">
+    <nav class="tabs" id="tabs" aria-label="Editor sections"></nav>
+    <div class="panel" id="panel"></div>
+  </aside>
+  <section class="stage">
+    <div class="stage-bar">
+      <div class="seg" id="page-seg" role="tablist" aria-label="Page">
+        <button class="on" data-page="portfolio">Portfolio</button><button data-page="resume">Resume page</button>
+      </div>
+      <div class="seg" id="view-seg" role="tablist" aria-label="Device">
+        <button class="on" data-view="desktop">Desktop</button><button data-view="phone">Phone</button>
+      </div>
+      <span class="hint">Point at any part of the preview and click <b>✎ Edit</b></span>
+    </div>
+    <div class="frame-wrap" id="frame-wrap">
+      <iframe id="fa" title="Live preview"></iframe>
+      <iframe id="fb" title="Live preview"></iframe>
+    </div>
+  </section>
+</div>
+
+<dialog class="modal" id="confirm">
+  <h3 id="confirm-t"></h3>
+  <p id="confirm-m"></p>
+  <div class="acts"><button class="btn" id="confirm-no">Cancel</button><button class="btn gold" id="confirm-yes">OK</button></div>
+</dialog>
+<div class="busy" id="busy">Building your portfolio…</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- the site template: renderer + original content, and the packed asset files -->
+<script src="site/render.js"></script>
+<script src="site/content.js"></script>
+<script src="lib/bundle.js"></script>
+<script src="lib/zip.js"></script>
+<script src="lib/og.js"></script>
+<script src="lib/editor.js"></script>
+</body>
+</html>
