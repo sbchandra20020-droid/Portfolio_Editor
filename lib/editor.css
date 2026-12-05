@@ -15,6 +15,7 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 var(
 button, input, textarea, select { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .ico { width: 16px; height: 16px; flex: none; }
+[hidden] { display: none !important; }   /* classes that set display must not override the hidden attribute */
 
 /* ── top bar ───────────────────────────────────────── */
 .top { height: 58px; display: flex; align-items: center; gap: 14px; padding: 0 16px; border-bottom: 1px solid var(--line); background: #0f1013; }
@@ -26,6 +27,11 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .save-state i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
 .save-state.dirty i { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
 .save-state.err { color: var(--red); } .save-state.err i { background: var(--red); box-shadow: 0 0 8px var(--red); }
+.pub-state { font: 500 11.5px var(--mono); color: var(--dim); white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; padding-left: 14px; border-left: 1px solid var(--line-2); text-decoration: none; }
+.pub-state i { width: 7px; height: 7px; border-radius: 50%; background: var(--dim); }
+.pub-state.live { color: var(--muted); } .pub-state.live i { background: var(--green); box-shadow: 0 0 8px var(--green); }
+.pub-state.changes { color: var(--gold-hi); } .pub-state.changes i { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+a.pub-state:hover span { text-decoration: underline; }
 .top .spacer { flex: 1; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 36px; padding: 0 13px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--panel-2); color: var(--text); font-weight: 600; font-size: 13px; cursor: pointer; white-space: nowrap; transition: border-color 0.15s, background 0.15s; }
 .btn:hover { border-color: var(--gold-a); background: #1f2025; }
@@ -142,6 +148,19 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .modal .acts { display: flex; justify-content: flex-end; gap: 8px; }
 .busy { position: fixed; inset: 0; z-index: 60; display: none; place-items: center; background: rgba(4, 5, 7, 0.6); font: 600 14px var(--sans); color: var(--gold-hi); }
 .busy.on { display: grid; }
+
+/* publish dialog */
+.modal.wide { width: min(560px, calc(100vw - 32px)); }
+.modal a { color: var(--gold-hi); }
+.modal .f input { font-family: var(--mono); font-size: 12.5px; }
+.modal .check { margin-top: -2px; }
+.pub-more { margin: 0 0 14px; color: var(--muted); font-size: 12.5px; }
+.pub-more summary { cursor: pointer; margin-bottom: 10px; }
+.pub-note { margin: 0 0 14px !important; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--gold-a); background: rgba(217, 180, 90, 0.08); font-size: 12.5px; }
+.pub-note .btn { margin-top: 8px; }
+.pub-status { min-height: 20px; margin: 0 0 14px !important; font: 500 12.5px var(--mono); color: var(--muted) !important; overflow-wrap: anywhere; }
+.pub-status.ok { color: var(--green) !important; } .pub-status.err { color: var(--red) !important; }
+.modal .acts .spacer { flex: 1; }
 
 /* small screens: stack */
 @media (max-width: 1000px) {

@@ -3,7 +3,7 @@
  * Edit it in the visual editor, or by hand and then run:  node build.js
  */
 const PORTFOLIO = {
-  "siteUrl": "https://sbchandra20020-droid.github.io/portfolio2",
+  "siteUrl": "https://sbchandra20020-droid.github.io/Portfolio_V_F",
   "seo": {
     "title": "S Bhuvana Chandra · Embedded Engineer (UAV, Sensors, IoT) · Hyderabad",
     "description": "S Bhuvana Chandra is an embedded engineer at Tara UAV Drones, Hyderabad: ESP32/STM32 firmware, sensor fusion, LiDAR obstacle avoidance, 4G MAVLink telemetry and RF. Open to embedded, R&D, robotics, sensors and IoT roles.",

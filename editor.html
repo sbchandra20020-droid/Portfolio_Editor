@@ -13,14 +13,16 @@
 <header class="top">
   <div class="brand"><span class="chip" aria-hidden="true"></span><b>Portfolio Editor</b></div>
   <span class="save-state" id="save-state"><i></i><span>Saved in this browser</span></span>
+  <a class="pub-state" id="pub-state" target="_blank" rel="noopener" hidden><i></i><span></span></a>
   <span class="spacer"></span>
   <button class="btn sq" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>↶</button>
   <button class="btn sq" id="redo" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>↷</button>
   <button class="btn" id="import" title="Continue from an exported portfolio-data.json or content.js">Import</button>
   <input type="file" id="import-file" accept=".json,.js,application/json,text/javascript" hidden>
-  <button class="btn ghost danger" id="reset" title="Start again from the original portfolio">Reset</button>
+  <button class="btn ghost danger" id="reset" title="Discard your changes and go back to the version that is live now">Reset</button>
   <button class="btn" id="export-folder" hidden title="Write the updated site straight into a folder on your computer">Save to folder</button>
-  <button class="btn gold" id="export-zip" title="Download the complete updated website as a ZIP">Export portfolio</button>
+  <button class="btn" id="export-zip" title="Download the complete updated website as a ZIP">Export portfolio</button>
+  <button class="btn gold" id="publish-btn" title="Put your changes on your live website">Publish</button>
 </header>
 
 <div class="app">
@@ -50,6 +52,30 @@
   <p id="confirm-m"></p>
   <div class="acts"><button class="btn" id="confirm-no">Cancel</button><button class="btn gold" id="confirm-yes">OK</button></div>
 </dialog>
+<dialog class="modal wide" id="publish">
+  <h3>Publish your portfolio</h3>
+  <p>Sends your changes to <a id="pub-repo-link" target="_blank" rel="noopener"></a>. Your live site, <a id="pub-site-link" target="_blank" rel="noopener"></a>, updates about a minute later.</p>
+  <label class="f"><span>GitHub access token</span>
+    <input class="in" id="pub-token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+    <small>Needed once per device. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a fine-grained token</a>: under <b>Repository access</b> choose <b>Only select repositories</b> and pick your portfolio repository, then under <b>Permissions</b> set <b>Contents</b> to <b>Read and write</b>.</small>
+  </label>
+  <label class="check"><input type="checkbox" id="pub-remember" checked><span>Remember the token on this device</span></label>
+  <details class="pub-more"><summary>Repository settings</summary>
+    <div class="row3">
+      <label class="f"><span>GitHub account</span><input class="in" id="pub-owner" spellcheck="false"></label>
+      <label class="f"><span>Repository</span><input class="in" id="pub-repo" spellcheck="false"></label>
+      <label class="f"><span>Branch</span><input class="in" id="pub-branch" spellcheck="false"></label>
+    </div>
+  </details>
+  <div class="pub-note" id="pub-note" hidden></div>
+  <p class="pub-status" id="pub-status" role="status" aria-live="polite"></p>
+  <div class="acts">
+    <button class="btn ghost danger" id="pub-forget" type="button">Forget token</button>
+    <span class="spacer"></span>
+    <button class="btn" id="pub-close" type="button">Close</button>
+    <button class="btn gold" id="pub-go" type="button">Publish now</button>
+  </div>
+</dialog>
 <div class="busy" id="busy">Building your portfolio…</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -59,6 +85,7 @@
 <script src="lib/bundle.js"></script>
 <script src="lib/zip.js"></script>
 <script src="lib/og.js"></script>
+<script src="lib/publish.js"></script>
 <script src="lib/editor.js"></script>
 </body>
 </html>
